@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone Giveaway</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .container {
+    background: #fff;
+    border-radius: 25px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    max-width: 400px;
+    animation: popIn 1s ease;
+  }
+  h1 { margin-bottom: 15px; }
+  p { margin-bottom: 30px; font-size: 18px; }
+  img {
+    width: 200px;
+    margin-bottom: 20px;
+    animation: float 2s infinite ease-in-out;
+  }
+  button {
+    padding: 15px 40px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  button:hover {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, #218838, #28a745);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <img src="https://i.imgur.com/0v2xM1p.png" alt="iPhone">
+  <h1 id="title">Welcome!</h1>
+  <p id="message">Click the button below to participate in the giveaway!</p>
+  <a href="https://www.revenuecpmgate.com/mqbgp1x6?key=f4854bb68c9759beb7f22f7bd8976597"><button>Continue</button></a>
+</div>
+
+<script>
+  // Detect visitor language
+  const userLang = navigator.language || navigator.userLanguage;
+
+  const translations = {
+    en: {
+      title: "Welcome!",
+      message: "Click the button below to participate in the giveaway!"
+    },
+    fr: {
+      title: "Bienvenue!",
+      message: "Cliquez sur le bouton ci-dessous pour participer au tirage!"
+    },
+    ar: {
+      title: "مرحبا!",
+      message: "اضغط على الزر أدناه للمشاركة في السحب!"
+    },
+    es: {
+      title: "¡Bienvenido!",
+      message: "¡Haz clic en el botón de abajo para participar en el sorteo!"
+    }
+  };
+
+  const lang = translations[userLang.slice(0,2)] ? userLang.slice(0,2) : 'en';
+  document.getElementById("title").textContent = translations[lang].title;
+  document.getElementById("message").textContent = translations[lang].message;
+</script>
+
+</body>
+</html>
